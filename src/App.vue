@@ -1,89 +1,59 @@
 <template>
-  <h1>Message: {{ message }} </h1>
+<h1>{{ message }}</h1>
+  <img v-bind:src="imageUrl" alt="" />
+  <br />
+
+  <!-- shorthand for v-bind -->
+  <img :src="imageUrl" alt="" />
+  <br />
+
+  <button @click="changeImg">Change image</button>
+
+  <br />
+
   <hr />
-  <h1>Number: {{ number }}</h1>
+
+  <input type="text" :value=defaultInputText />
+  <hr>
+  <p :class="className">Harry Potter</p>
   <hr />
-  <h1>Number: {{ doubleNum(50) }}</h1>
-  <hr />
-  <h1>Number x2: {{ number * 2 }} </h1>
-  <hr />
-  <h1>{{ number > 150? 'Number is greater than 150': 'Number is less than 150' }} </h1>
-  <hr />
-  <h1 v-text="number"></h1>
-  <h1>{{ harry }} </h1>
-  <h1>{{ harry.name }} </h1>
-  <hr />
-  <h1>{{ hogwartsWizards }} </h1>
-  <h1>{{ hogwartsWizards[0] }} </h1>
-  <hr />
-  <h1> {{ rawHTML }} </h1>
-  <h1 v-html="rawHTML"></h1>
+  <p :class = "{inactive: isInactive, center: isCenter}">Harry Potter</p>
+
+  <p :class="['active', 'center']">Harry Potter</p>
 </template>
 
 <script setup>
-let message = "Hello, world again!"
-let number = 250
+import {ref} from 'vue'
+let message = 'Hello, v-bind!'
 
-function doubleNum(num){
-return num * 2
+let imageUrl = ref('/img/banner_1.jpg')
+function changeImg(){
+  imageUrl.value = '/img/banner_2.jpg'
 }
 
-let harry = {
-  id: 1001,
-  name: 'Harry Potter',
-  house: 'Gryffindor',
-  age: 17, // Age during the final battle of Hogwarts
-  wand: {
-    core: 'Phoenix feather',
-    wood: 'Holly'
-  }
-}
-const hogwartsWizards = [
-  {
-    id: 1001,
-    name: 'Harry Potter',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Phoenix feather',
-      wood: 'Holly'
-    }
-  },
-  {
-    id: 1002,
-    name: 'Hermione Granger',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Dragon heartstring',
-      wood: 'Vine'
-    }
-  },
-  {
-    id: 1003,
-    name: 'Ron Weasley',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Unicorn hair',
-      wood: 'Willow'
-    }
-  },
-  {
-    id: 1004,
-    name: 'Draco Malfoy',
-    house: 'Slytherin',
-    age: 17,
-    wand: {
-      core: 'Dragon heartstring',
-      wood: 'Hawthorn'
-    }
-  }
-]
+let defaultInputText = 'Write something here'
+let className = 'active'
 
-let rawHTML = '<span style="color: red">This is red right?</span>'
+let isInactive = ref(true)
+let isCenter = ref(false)
+
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
+img {
+  max-width: 300px;
+}
 
+.active {
+  color: green;
+}
+
+.inactive {
+  color: red;
+  text-decoration: line-through;
+}
+
+.center {
+  text-align: center;
+}
 </style>
