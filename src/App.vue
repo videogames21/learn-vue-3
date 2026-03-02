@@ -1,99 +1,24 @@
 <template>
-  <h1>{{ message }}</h1>
-
-  <!-- replaceText is the name of a function defined in the script -->
-  <button v-on:click="replaceText('v-on is fun!')">Replace text</button>
-
-  <!-- v-on:click shortens to @click -->
-  <button @click="replaceText('v-on is fun!')">Replace text</button>
-
-  <hr />
-
-  <!-- using $event special variable to access native DOM event -->
-  <p>An input field where the user can ONLY enter numbers:</p>
-  <input type="text" @keydown="handleInput($event)" />
-
-  <hr />
-  <p>A demo of preventing the default behavior of an event.</p>
-  <p>Right click in the cyan box below will not show the context menu:</p>
-  <div
-    style="width: 100px; height: 100px; background-color: aqua"
-    @contextmenu.prevent="console.log('Show a custom context menu instead.')"
-  ></div>
-
-  <hr />
-
-  <p>A demo of stopping event propagation:</p>
-
-  <div id="mouseover" @mouseover="fun1">
-    <textarea @mouseover.stop="fun2($event)">This is a text area.</textarea>
-  </div>
-
-  <hr />
+  <h1>v-model vs v-bind</h1>
+  <h2>message: {{ message }}</h2>
   <div>
-    Press down the "Enter" key will trigger a console log print:
+    <p>v-model = v-bind + @input</p>
     <input
       type="text"
-      @keydown.enter="console.log('You pressed the Enter key.')"
+      v-bind:value="message"
+      @input="message = $event.target.value"
     />
   </div>
   <div>
-    Press down the "Arrow Down" key will trigger a console log print:
-    <input
-      type="text"
-      @keydown.down="console.log('You pressed the Arrow Down key.')"
-    />
-  </div>
-  <div>
-    Press down the "Space" key will trigger a console log print:
-    <input
-      type="text"
-      @keydown.space="console.log('You pressed the Space key.')"
-    />
-  </div>
-  <div>
-    Press down the "b" key will trigger a console log print:
-    <input type="text" @keydown.b="console.log('You pressed the B key.')" />
-  </div>
-  <div>
-    Press down the "Ctrl c" will trigger a console log print:
-    <input type="text" @keydown.ctrl.c="console.log('You pressed Ctrl c.')" />
+    <p>v-model</p>
+    <input type="text" v-model="message" />
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-let message = ref('Hello, v-on!')
-
-function replaceText(msg) {
-  message.value = msg
-}
-
-function handleInput(event) {
-  
-  let keyCode = event.keyCode
-  console.log(keyCode)
-  //Allow for backspace also
-  if ( (keyCode != 8 && keyCode < 48) || keyCode > 57 ) {
-    event.preventDefault()
-  }
-}
-
-function fun1() {
-  console.log('mouse over div')
-}
-
-function fun2(event) {
-  console.log('mouse over textarea')
-}
+let message = ref('Hello!')
 </script>
 
-<style scoped>
-#mouseover {
-  text-align: right;
-  background-color: purple;
-  width: 300px;
-  height: 300px;
-}
-</style>
+<style scoped></style>
