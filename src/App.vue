@@ -10,8 +10,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 
-// declare a ref to hold the element reference
-// the name must match template ref value
+
 let title = ref()
 const input = ref()
 
@@ -25,7 +24,7 @@ function changeTitle() {
 }
 
 onMounted(() => {
-  input.value.focus() // programmatically focus an input on component mount
+  input.value.focus()
 })
 </script>
 
