@@ -5,6 +5,8 @@
         </p>
         <h2>{{ id }} - {{ blogPostTitle }}</h2>
         <h4>{{ blogPostContent }}</h4>
+        <button @click="$emit('delete-blog-post', id)">Delete post</button>
+        <button @click="emitDeletePostEvent(id)">Delete post 2</button>
 
     </div>
 </template>
@@ -20,7 +22,12 @@ let props = defineProps(['id','blogPostTitle','blogPostContent'])
     blogPostTitle: String,
     blogPostContent: String
 })*/
-console.log(props.id)
+
+const emit = defineEmits(['delete-blog-post'])
+
+function emitDeletePostEvent(id){
+    emit('delete-blog-post', id)
+}
 </script>
 
 <style scoped>

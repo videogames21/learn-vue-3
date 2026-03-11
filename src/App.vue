@@ -1,19 +1,10 @@
 <template>
-  <BlogPost id="1" blog-post-title="What is a model?" blog-post-content="I AM CONTENT MORE CONTENT"></BlogPost>
-  <hr />
-  <BlogPost :id="blogPostId" :blog-post-title="blogPostTitle" :blog-post-content="blogPostContent"></BlogPost>
-  <hr />
-  <BlogPost v-for="post in posts" :key="post.id" :id="post.id" :blog-post-title="post.blogPostTitle" :blog-post-content="post.blogPostContent"></BlogPost>
-  <hr />
-    <BlogPost v-for="post in posts" :key="post.id" v-bind="post"></BlogPost>
+    <BlogPost v-for="post in posts" :key="post.id" v-bind="post" @delete-blog-post="processDeletion"></BlogPost>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 import BlogPost from './BlogPost.vue';
-let blogPostId = ref(2)
-let blogPostTitle = ref("What is a model?")
-let blogPostContent = ref("I AM CONTENT MORE CONTENT")
 
 let posts = ref([
   {
@@ -42,6 +33,12 @@ let posts = ref([
       'It’s no secret that the Harry Potter series is a global phenomenon, having been translated into over 80 languages to date....'
   }
 ])
+
+function processDeletion(id){
+let index = posts.value.findIndex((item)=>item.id == id)
+posts.value.splice(index, 1)
+}
+
 </script>
 
 <style scoped>
