@@ -1,25 +1,19 @@
 <template>
-  <h1>Message: {{ message }}</h1> 
-  <div style="background-color: orange; padding-left: 10px;">
-    <ComponentA></ComponentA>
-  </div>
+  <BaseLayout>
+  <template #header>
+    <h1>Here is a page title</h1>
+  </template>
+  <template #main>
+    <p>Article may or may not be paywalled</p>
+  </template>
+  <template #footer>
+    <p>GET COPYRIGHTED</p>
+  </template>
+  </BaseLayout>
 </template>
 
 <script setup>
-import { ref, provide, readonly } from 'vue';
-import ComponentA from './ComponentA.vue';
-
-let message = ref('Hello, Provide/inject!')
-
-let count = ref(0)
-provide('read-only-count', readonly(count))
-
-function updateMessage(){
-  message.value= 'Hello, UPDATE'
-}
-
-provide('msg', {message, updateMessage})
-
+import BaseLayout from './BaseLayout.vue';
 </script>
 
 <style lang="scss" scoped>
