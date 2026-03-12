@@ -1,5 +1,12 @@
 <template>
-    <BlogPost v-for="post in posts" :key="post.id" v-bind="post" @delete-blog-post="processDeletion"></BlogPost>
+    <BlogPost 
+    v-for="post in posts" 
+    :key="post.id" 
+    :id="post.id" 
+    v-model:blog-post-title="post.blogPostTitle" 
+    v-model:blog-post-content="post.blogPostContent" 
+    @delete-blog-post="processDeletion">
+    </BlogPost>
 </template>
 
 <script setup>
