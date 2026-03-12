@@ -1,53 +1,27 @@
 <template>
-    <BlogPost 
-    v-for="post in posts" 
-    :key="post.id" 
-    :id="post.id" 
-    v-model:blog-post-title="post.blogPostTitle" 
-    v-model:blog-post-content="post.blogPostContent" 
-    @delete-blog-post="processDeletion">
-    </BlogPost>
+  <h1>Message: {{ message }}</h1> 
+  <div style="background-color: orange; padding-left: 10px;">
+    <ComponentA></ComponentA>
+  </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import BlogPost from './BlogPost.vue';
+import { ref, provide, readonly } from 'vue';
+import ComponentA from './ComponentA.vue';
 
-let posts = ref([
-  {
-    id: 1,
-    blogPostTitle: 'What is a muggle in HP world?',
-    blogPostContent:
-      'A muggle is a person who lacks any sort of magical ability...'
-  },
-  {
-    id: 2,
-    blogPostTitle:
-      'HP and the Cursed Child Broadway production suspended until April',
-    blogPostContent:
-      'Adding to the earlier post, the Broadway production of Harry Potter and the Cursed Child has been...'
-  },
-  {
-    id: 3,
-    blogPostTitle: 'Potter DIY: Make Your Own “Harry Potter Puppet Pal”',
-    blogPostContent:
-      'We all remember those iconic YouTube videos of Harry and the gang and probably couldn’t get “The Mysterious...'
-  },
-  {
-    id: 4,
-    blogPostTitle: 'Fan Project Brings Life to “Harry Potter” in Translation',
-    blogPostContent:
-      'It’s no secret that the Harry Potter series is a global phenomenon, having been translated into over 80 languages to date....'
-  }
-])
+let message = ref('Hello, Provide/inject!')
 
-function processDeletion(id){
-let index = posts.value.findIndex((item)=>item.id == id)
-posts.value.splice(index, 1)
+let count = ref(0)
+provide('read-only-count', readonly(count))
+
+function updateMessage(){
+  message.value= 'Hello, UPDATE'
 }
+
+provide('msg', {message, updateMessage})
 
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 
 </style>
