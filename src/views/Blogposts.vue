@@ -1,10 +1,29 @@
 <template>
-    <div>
-        <h1>Welcome to blog posts page!</h1>
-        <p>Here you can find all the blog posts</p>
+    <div class="blog-posts-layout">
+        <aside>
+            <BlogPostList></BlogPostList>
+        </aside>
+        <main class="blog-posts-content">
+            <router-view></router-view>
+        </main>
     </div>
 </template>
 
-<script setup></script>
+<script setup>
+import BlogPostList from '@/components/BlogPostList.vue';
 
-<style lang="scss" scoped></style>
+</script>
+
+<style lang="scss" scoped>
+.blog-posts-layout {
+    display: flex;
+    gap: 1rem;
+}
+.blog-posts-list {
+    flex: 0 0 25%
+}
+
+.blog-posts-content {
+    flex: 0 0 75%;
+}
+</style>
