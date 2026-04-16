@@ -4,7 +4,13 @@
             <BlogPostList></BlogPostList>
         </aside>
         <main class="blog-posts-content-with-sidebar">
-            <router-view class="blog-post-content"></router-view>
+            <router-view class="blog-post-content" v-slot="{ Component, route }">
+                <Transition mode="out-in" 
+                enter-active-class="animate__animated animate__rotateInDownLeft animate_faster" 
+                leave-active-class="animate__animated animate__rotateOutUpRight animate_faster">
+                    <component :is="Component" :key="route.path" />
+                </Transition>
+            </router-view>
             <router-view name="sidebar"></router-view>
         </main>
     </div>
@@ -19,7 +25,7 @@ import BlogPostList from '@/components/BlogPostList.vue';
 .blog-posts-layout {
     display: flex;
     gap: 1rem;
-}
+
 .blog-posts-list {
     flex: 0 0 25%
 }
@@ -31,5 +37,7 @@ import BlogPostList from '@/components/BlogPostList.vue';
     .blog-post-content {
         flex: 1;
     }
+}
+
 }
 </style>

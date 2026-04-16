@@ -1,7 +1,13 @@
 <template>
     <div class="main-layout">
     <Navigation></Navigation>
-    <router-view></router-view>
+    <router-view v-slot="{ Component, route }">
+      <Transition mode="out-in"
+      :enter-active-class="route.meta.enterAnimation || 'animate__animated animate__fadeIn'"
+      :leave-active-class="route.meta.leaveAnimation || 'animate__animated animate__fadeOut'">
+      <component :is="Component" />
+      </Transition>
+    </router-view>
   </div>
 </template>
 
@@ -14,5 +20,7 @@ import Navigation from '@/components/Navigation.vue';
   display: flex;
   flex-direction: column;
   gap: 1rem;
+
 }
+
 </style>
