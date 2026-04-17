@@ -2,17 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import {isAuthenticated} from '@/apis/auth'
 
-// Import the components that we want to route to
-import Home from '@/views/Home.vue'
-import BlogPosts from '@/views/BlogPosts.vue'
-import About from '@/views/About.vue'
-import BlogPost from '@/views/BlogPost.vue'
-import BlogPostsGreeting from '../views/BlogPostsGreeting.vue'
-import NotFound from '@/views/NotFound.vue'
-import Ads from '@/views/Ads.vue'
-import Login from '@/views/login.vue'
-import MainLayout from '../views/mainLayout.vue'
-
 // Create a router instance
 const router = createRouter({
   // Provide the history implementation to use. We are using the HTML5 history API
@@ -35,34 +24,42 @@ const router = createRouter({
     {
       path: '/',
       name: 'mainLayout',
-      component: MainLayout,
+      component: () => import('@/views/MainLayout.vue'),
       redirect: {name: 'home'},
       children: [
-        { path: '/home', name: 'home', component: Home, meta: {requiresAuth: false}},
-    { path: '/blogPosts', name: 'blogPosts', component: BlogPosts,
-      meta: {
-        enterAnimation: 'animate__animated animate__bounceIn',
-        leaveAnimation: 'animate__animated animate__bounceOut',
-      },
-      redirect: {name: 'blogPostsGreeting'},
-      children: [
-        {path: '', name:'blogPostsGreeting', component: BlogPostsGreeting, meta: {requiresAuth: false}},
+        { 
+          path: '/home', 
+          name: 'home', 
+          component: () => import('@/views/Home.vue'), 
+          meta: {requiresAuth: false}
+        },
+        { 
+          path: '/blogPosts', 
+          name: 'blogPosts', 
+          component: () => import('@/views/Blogposts.vue'),
+          meta: {
+          enterAnimation: 'animate__animated animate__bounceIn',
+          leaveAnimation: 'animate__animated animate__bounceOut',
+        },
+        redirect: {name: 'blogPostsGreeting'},
+        children: [
+        {path: '', name:'blogPostsGreeting', component: () => import('@/views/BlogPostsGreeting.vue'), meta: {requiresAuth: false}},
         {path: '/blogPost/:id(\\d+)', name:'blogPost', components: {
-          default: BlogPost,
-          sidebar: Ads,
+          default: () => import('@/views/BlogPost.vue'),
+          sidebar: () => import('@/views/Ads.vue'),
         }, meta: {requiresAuth: true, scrollToElement: '.blog-posts-layout'} }
     ], 
   },
-    { path: '/about', name: 'about', component: About, meta: {requiresAuth: false} },
+    { path: '/about', name: 'about', component: () => import('@/views/About.vue'), meta: {requiresAuth: false} },
       ]
     },
     {
       path:'/login',
       name:'login',
-      component: Login,
+      component: () => import('@/views/Login.vue'),
       meta: {requiresAuth: false},
     },
-    {path: '/:pathMatch(.*)*', name: 'notFound', component: NotFound, meta: {requiresAuth: false},}
+    {path: '/:pathMatch(.*)*', name: 'notFound', component: () => import('@/views/NotFound.vue'), meta: {requiresAuth: false},}
   ],
 })
 
