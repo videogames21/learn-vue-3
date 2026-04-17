@@ -17,6 +17,19 @@ import MainLayout from '../views/mainLayout.vue'
 const router = createRouter({
   // Provide the history implementation to use. We are using the HTML5 history API
   history: createWebHistory(),
+  scrollBehavior(to, from, savedPosition) {
+
+    const scrollBehaviorOptions = {
+      top: 0,
+      behavior: 'smooth',
+    }
+
+    if(to.meta.scrollToElement){
+      scrollBehaviorOptions.el = to.meta.scrollToElement
+    }
+
+    return savedPosition ?? scrollBehaviorOptions
+  },
   // Define some routes, each route record should map to a component
   routes: [
     {
@@ -37,7 +50,7 @@ const router = createRouter({
         {path: '/blogPost/:id(\\d+)', name:'blogPost', components: {
           default: BlogPost,
           sidebar: Ads,
-        }, meta: {requiresAuth: true} }
+        }, meta: {requiresAuth: true, scrollToElement: '.blog-posts-layout'} }
     ], 
   },
     { path: '/about', name: 'about', component: About, meta: {requiresAuth: false} },

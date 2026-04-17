@@ -6,8 +6,8 @@
         <main class="blog-posts-content-with-sidebar">
             <router-view class="blog-post-content" v-slot="{ Component, route }">
                 <Transition mode="out-in" 
-                enter-active-class="animate__animated animate__rotateInDownLeft animate_faster" 
-                leave-active-class="animate__animated animate__rotateOutUpRight animate_faster">
+                enter-active-class="animate__animated animate__rotateInDownLeft animate_fast" 
+                leave-active-class="animate__animated animate__rotateOutUpRight animate_fast">
                     <component :is="Component" :key="route.path" />
                 </Transition>
             </router-view>
